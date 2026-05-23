@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theophilus Korir · Multiversal Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ── CURSOR ───────────────────────────────────── -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- ── TRANSITION CANVAS (full-screen overlay) ─── -->
+<canvas id="tc"></canvas>
+
+<!-- ── UNIVERSE SWITCHER BUTTON ─────────────────── -->
+<div id="usw" onclick="switchUniverse()">
+  <span class="sw-dot"></span>
+  <span id="sw-txt">⬡ OPEN PORTAL — DIMENSION C-137</span>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     UNIVERSE 1 — CYBERPUNK
+════════════════════════════════════════════════ -->
+<div id="u-cyber" class="universe active">
+
+  <canvas id="starfield"></canvas>
+  <div class="hex-bg"></div>
+  <div class="mstrip" id="mstrip"></div>
+
+  <!-- Cyberpunk Nav -->
+  <nav class="cy-nav">
+    <div class="cy-logo">T.KORIR</div>
+    <div>
+      <a href="#cy-research">Research</a>
+      <a href="#cy-projects">Projects</a>
+      <a href="#cy-stack">Stack</a>
+      <a href="#cy-profile">Profile</a>
+      <a href="#cy-contact">Contact</a>
+    </div>
+    <div class="cy-status"><span class="pdot"></span>AVAILABLE FOR HIRE</div>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────────────── -->
+  <section id="cy-hero">
+    <div class="cy-hgrid">
+      <div>
+        <div class="cy-eyebrow">// AI Systems Engineer · Full-Stack Developer · ML Researcher</div>
+        <h1 class="cy-name">THEO<span>PHILUS</span><br>KORIR</h1>
+        <div class="cy-role">Building Intelligent Systems From Nairobi</div>
+        <p class="cy-desc">
+          Fine-tuning <strong>large speech models</strong>, shipping
+          <strong>award-winning fintech</strong>, and curating the first
+          <strong>Kenya-specific audio corpus</strong> for domain-adaptive pre-training.
+        </p>
+        <div class="cy-ctas">
+          <a href="#cy-contact" class="btn-p">→ Hire Me</a>
+          <a href="#cy-projects" class="btn-g">View Work</a>
+          <a href="https://github.com/spacey-cadet" class="btn-g" target="_blank">GitHub ↗</a>
+        </div>
+        <div class="cy-stats">
+          <div><span class="sn">1st</span><div class="sl">Buildathon Prize</div></div>
+          <div><span class="sn">300M</span><div class="sl">Params Fine-tuned</div></div>
+          <div><span class="sn">5+</span><div class="sl">Shipped Systems</div></div>
+          <div><span class="sn">2026</span><div class="sl">BSc CS · JKUAT</div></div>
+        </div>
+      </div>
+      <div class="cy-hv"><canvas id="hero-cv"></canvas></div>
+    </div>
+    <div class="cy-loc">NAIROBI, KENYA · OPEN TO REMOTE WORLDWIDE</div>
+    <div class="scroll-h">SCROLL</div>
+  </section>
+
+  <!-- ── RESEARCH ──────────────────────────────── -->
+  <section id="cy-research">
+    <div class="si">
+      <div class="slbl reveal">Active Research</div>
+      <h2 class="sh reveal reveal-delay-1">Current <span>Investigations</span></h2>
+      <div class="rg">
+        <div class="rc amb reveal reveal-delay-2">
+          <div class="rst amb"><span class="dot"></span>ACTIVE · 2024–PRESENT</div>
+          <div class="rt">WavLM Base Fine-Tuning<br>for Emotion Recognition</div>
+          <div class="rd">Fine-tuning Microsoft's WavLM Base — a 300M parameter self-supervised speech model — for downstream emotion recognition. Owns the complete training pipeline including data loading, augmentation strategies, metric design, and checkpoint management via HuggingFace and PyTorch.</div>
+          <div class="rtags">
+            <span class="rtag amb">PyTorch</span><span class="rtag amb">HuggingFace</span>
+            <span class="rtag amb">WavLM</span><span class="rtag amb">Transfer Learning</span>
+            <span class="rtag cy">Speech AI</span>
+          </div>
+          <div class="rim">
+            <div class="rim-icon">⚡</div>
+            <div class="rim-t">Applying <strong>transfer learning best practices</strong> to adapt a large pre-trained model to domain-specific objectives — same methodology used at frontier AI labs.</div>
+          </div>
+        </div>
+        <div class="rc mag reveal reveal-delay-3">
+          <div class="rst mag"><span class="dot"></span>ACTIVE · 2024–PRESENT</div>
+          <div class="rt">Kenya Audio Corpus for<br>Domain-Adaptive Pre-Training</div>
+          <div class="rd">Curating a first-of-its-kind Kenya-specific audio corpus for DAPT of speech and language models. Applies data quality filters, deduplication pipelines, and preprocessing workflows informed by landmark DAPT literature.</div>
+          <div class="rtags">
+            <span class="rtag mag">DAPT</span><span class="rtag mag">Corpus Curation</span>
+            <span class="rtag mag">Data Engineering</span>
+            <span class="rtag cy">Africa AI</span><span class="rtag cy">NLP</span>
+          </div>
+          <div class="rim">
+            <div class="rim-icon">🌍</div>
+            <div class="rim-t">Directly addressing the <strong>lack of African language data</strong> in global AI — building infrastructure that could power Kenya-specific voice AI for millions.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROJECTS ──────────────────────────────── -->
+  <section id="cy-projects">
+    <div class="si">
+      <div class="slbl reveal">Shipped Work</div>
+      <h2 class="sh reveal reveal-delay-1">Production <span>Systems</span></h2>
+      <div class="plist">
+        <div class="pr feat reveal reveal-delay-1">
+          <div class="pn">01</div>
+          <div>
+            <div class="pawd">🏆 Kenya Buildathon · 1st Place</div>
+            <div class="ptit">Pay Hero — Fintech B2B Communication Platform</div>
+            <div class="pdesc">Scalable B2B system for customer engagement. Production-ready in a 2-person team under 48 hours. Real users, real transactions, real trophy.</div>
+            <div class="ptags"><span class="ptag">FinTech</span><span class="ptag">React</span><span class="ptag">FastAPI</span><span class="ptag">System Design</span></div>
+          </div>
+          <div class="parr">→</div>
+        </div>
+        <div class="pr reveal reveal-delay-2">
+          <div class="pn">02</div>
+          <div>
+            <div class="ptit">Scoopz — TikTok Auto-Captioning ML Pipeline</div>
+            <div class="pdesc">End-to-end automation on Android/Termux. Inbox monitoring → ffmpeg extraction → parallel OpenAI Vision captions → clipboard. Zero cloud infrastructure.</div>
+            <div class="ptags"><span class="ptag">Python</span><span class="ptag">OpenAI Vision API</span><span class="ptag">Kotlin</span><span class="ptag">ffmpeg</span><span class="ptag">Termux</span></div>
+          </div>
+          <div class="parr">→</div>
+        </div>
+        <div class="pr reveal reveal-delay-3">
+          <div class="pn">03</div>
+          <div>
+            <div class="ptit">Scoopz Share Extension — Native Android App</div>
+            <div class="pdesc">Native Kotlin Activity injected into Android's system share sheet. One-tap TikTok link queuing from any app. Full file-permission flow with graceful first-launch UX.</div>
+            <div class="ptags"><span class="ptag">Kotlin</span><span class="ptag">Android Native</span><span class="ptag">System Integration</span></div>
+          </div>
+          <div class="parr">→</div>
+        </div>
+        <div class="pr reveal reveal-delay-3">
+          <div class="pn">04</div>
+          <div>
+            <div class="ptit">HarambeeStats — Scalable Web Platform</div>
+            <div class="pdesc">React platform built with strong system architecture principles. Collaborated with a designer for a polished, consistent UX.</div>
+            <div class="ptags"><span class="ptag">React</span><span class="ptag">System Architecture</span><span class="ptag">UI/UX Collab</span></div>
+          </div>
+          <div class="parr">→</div>
+        </div>
+        <div class="pr reveal reveal-delay-4">
+          <div class="pn">05</div>
+          <div>
+            <div class="ptit">JHUB Africa — Frontend Developer Intern</div>
+            <div class="pdesc">Built responsive React interfaces, integrated FastAPI backends, collaborated with designers in Figma, and presented to stakeholders. May–Aug 2024.</div>
+            <div class="ptags"><span class="ptag">React</span><span class="ptag">FastAPI</span><span class="ptag">Figma</span><span class="ptag">May–Aug 2024</span></div>
+          </div>
+          <div class="parr">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STACK ─────────────────────────────────── -->
+  <section id="cy-stack">
+    <div class="si">
+      <div class="slbl reveal">Technical Capabilities</div>
+      <h2 class="sh reveal reveal-delay-1">The <span>Arsenal</span></h2>
+      <div class="sl2">
+        <div class="scats">
+          <div class="scat open reveal reveal-delay-1">
+            <div class="scat-h" onclick="toggleCat(this)"><div class="scat-n">AI / ML</div><div class="scat-c">7 tools</div></div>
+            <div class="scat-b"><div class="sitems"><span class="sitem">HuggingFace Transformers</span><span class="sitem">PyTorch</span><span class="sitem">WavLM</span><span class="sitem">Whisper</span><span class="sitem">DAPT</span><span class="sitem">Transfer Learning</span><span class="sitem">Dataset Curation</span></div></div>
+          </div>
+          <div class="scat reveal reveal-delay-2">
+            <div class="scat-h" onclick="toggleCat(this)"><div class="scat-n">Languages</div><div class="scat-c">4 languages</div></div>
+            <div class="scat-b"><div class="sitems"><span class="sitem">Python</span><span class="sitem">JavaScript</span><span class="sitem">Kotlin / Java</span><span class="sitem">C++</span></div></div>
+          </div>
+          <div class="scat reveal reveal-delay-2">
+            <div class="scat-h" onclick="toggleCat(this)"><div class="scat-n">Frontend</div><div class="scat-c">5 tools</div></div>
+            <div class="scat-b"><div class="sitems"><span class="sitem">React</span><span class="sitem">Next.js</span><span class="sitem">HTML</span><span class="sitem">CSS</span><span class="sitem">Figma</span></div></div>
+          </div>
+          <div class="scat reveal reveal-delay-3">
+            <div class="scat-h" onclick="toggleCat(this)"><div class="scat-n">Backend</div><div class="scat-c">3 frameworks</div></div>
+            <div class="scat-b"><div class="sitems"><span class="sitem">FastAPI</span><span class="sitem">Node.js</span><span class="sitem">Django</span></div></div>
+          </div>
+          <div class="scat reveal reveal-delay-3">
+            <div class="scat-h" onclick="toggleCat(this)"><div class="scat-n">Mobile & Embedded</div><div class="scat-c">3 platforms</div></div>
+            <div class="scat-b"><div class="sitems"><span class="sitem">Android (Kotlin)</span><span class="sitem">Termux Pipelines</span><span class="sitem">Resource-constrained ML</span></div></div>
+          </div>
+          <div class="scat reveal reveal-delay-4">
+            <div class="scat-h" onclick="toggleCat(this)"><div class="scat-n">DevOps & Tools</div><div class="scat-c">6 tools</div></div>
+            <div class="scat-b"><div class="sitems"><span class="sitem">Git / GitHub</span><span class="sitem">AWS</span><span class="sitem">Docker</span><span class="sitem">VS Code</span><span class="sitem">ffmpeg</span><span class="sitem">lsof / netstat</span></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="slbl reveal" style="margin-bottom:24px">Proficiency</div>
+          <div class="sbars reveal reveal-delay-1">
+            <div><div class="sbar-h"><span class="sbar-n">AI / ML Engineering</span><span class="sbar-p">88%</span></div><div class="sbar-t"><div class="sbar-f" data-width="88"></div></div></div>
+            <div><div class="sbar-h"><span class="sbar-n">Frontend Development</span><span class="sbar-p">82%</span></div><div class="sbar-t"><div class="sbar-f" data-width="82"></div></div></div>
+            <div><div class="sbar-h"><span class="sbar-n">Backend & APIs</span><span class="sbar-p">76%</span></div><div class="sbar-t"><div class="sbar-f" data-width="76"></div></div></div>
+            <div><div class="sbar-h"><span class="sbar-n">Android / Mobile</span><span class="sbar-p">72%</span></div><div class="sbar-t"><div class="sbar-f" data-width="72"></div></div></div>
+            <div><div class="sbar-h"><span class="sbar-n">System Architecture</span><span class="sbar-p">78%</span></div><div class="sbar-t"><div class="sbar-f" data-width="78"></div></div></div>
+            <div><div class="sbar-h"><span class="sbar-n">Data Engineering</span><span class="sbar-p">80%</span></div><div class="sbar-t"><div class="sbar-f" data-width="80"></div></div></div>
+          </div>
+          <div class="cy-edu-box reveal">
+            <div class="slbl" style="margin-bottom:14px">Education</div>
+            <div class="cy-edu-title">BSc Computer Science</div>
+            <div class="cy-edu-sub">Jomo Kenyatta University · Expected 2026</div>
+            <div class="cy-edu-courses">Data Structures & Algorithms · Artificial Intelligence · Operating Systems · System Design · OOP · Probability & Statistics · Cryptography</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROFILE ───────────────────────────────── -->
+  <section id="cy-profile">
+    <div class="si">
+      <div class="slbl reveal">Psychometric Profile</div>
+      <h2 class="sh reveal reveal-delay-1">Operator <span>Specs</span></h2>
+      <div class="pgrid">
+        <div class="tcard reveal reveal-delay-1"><span class="ticon">🔭</span><div class="tname">Innovative Thinker</div><div class="tdesc">Naturally curious, thinks outside the box, thrives on novelty. Explores a wide range of alternatives. Excels in roles offering variety and unexplored territory.</div></div>
+        <div class="tcard reveal reveal-delay-2"><span class="ticon">⚡</span><div class="tname">Detail-Oriented Executer</div><div class="tdesc">Pays close attention to details and delivers genuinely high-standard work. Non-negotiable commitment to quality — exactly what you want in training pipelines or production APIs.</div></div>
+        <div class="tcard reveal reveal-delay-3"><span class="ticon">🌍</span><div class="tname">Cross-Cultural Adaptability</div><div class="tdesc">Comfortable working across rapidly changing environments and different cultures. Thrives in globally distributed, remote-first teams. Diversity is a feature, not a bug.</div></div>
+        <div class="tcard reveal reveal-delay-4"><span class="ticon">🛠️</span><div class="tname">Independent Deep-Builder</div><div class="tdesc">Prefers deep-focus individual work. Owns projects end-to-end without hand-holding. Delivers with precision under time pressure — see: Buildathon 1st place.</div></div>
+      </div>
+      <div class="ofit reveal">
+        <div class="ofi"><div class="ofi-i">🚀</div><div class="ofi-t"><strong>Best fit:</strong> Orgs promoting innovation and risk-taking. Values unconventional approaches over corporate playbooks.</div></div>
+        <div class="ofi"><div class="ofi-i">🌐</div><div class="ofi-t"><strong>Best fit:</strong> Orgs offering growth across business units and geographies. Not looking for a static lane.</div></div>
+        <div class="ofi"><div class="ofi-i">🎯</div><div class="ofi-t"><strong>Best fit:</strong> Orgs valuing high-quality, precise, detailed work. Quantity-over-quality shops need not apply.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ───────────────────────────────── -->
+  <section id="cy-contact">
+    <div class="si">
+      <div class="slbl reveal">Get In Touch</div>
+      <h2 class="sh reveal reveal-delay-1">Let's Build <span>Something Real</span></h2>
+      <div class="cl2">
+        <div class="tw reveal reveal-delay-1">
+          <div class="tw-bar"><div class="td r"></div><div class="td y"></div><div class="td g"></div><div class="tw-title">theo@nairobi:~$</div></div>
+          <div class="tw-body">
+            <div class="tl p">whoami</div>
+            <div class="tl o h">theophilus-korir</div>
+            <div class="tl o">> AI Systems Engineer | Full-Stack Dev | ML Researcher</div>
+            <br>
+            <div class="tl p">cat availability.txt</div>
+            <div class="tl o a">STATUS: OPEN TO OPPORTUNITIES</div>
+            <div class="tl o">Roles: AI/ML Engineering, Full-Stack, Research</div>
+            <div class="tl o">Location: Nairobi, Kenya (Open to Remote)</div>
+            <br>
+            <div class="tl p">cat contact.json</div>
+            <div class="tl o">{</div>
+            <div class="tl o">&nbsp;&nbsp;"email": "theo.korirchbng@gmail.com",</div>
+            <div class="tl o">&nbsp;&nbsp;"phone": "+254 708 092 390",</div>
+            <div class="tl o">&nbsp;&nbsp;"github": "github.com/spacey-cadet"</div>
+            <div class="tl o">}</div>
+            <br>
+            <div class="tl p">echo "Ready to build?" <span class="tcur"></span></div>
+          </div>
+        </div>
+        <div>
+          <div class="clinks reveal reveal-delay-2">
+            <a href="mailto:theo.korirchbng@gmail.com" class="clink"><div class="cl-ico">✉️</div><div><div class="cl-lbl">Email</div><div class="cl-val">theo.korirchbng@gmail.com</div></div><div class="cl-arr">→</div></a>
+            <a href="tel:+254708092390" class="clink"><div class="cl-ico">📞</div><div><div class="cl-lbl">Phone</div><div class="cl-val">+254 708 092 390</div></div><div class="cl-arr">→</div></a>
+            <a href="https://github.com/spacey-cadet" target="_blank" class="clink"><div class="cl-ico">⚡</div><div><div class="cl-lbl">GitHub</div><div class="cl-val">github.com/spacey-cadet</div></div><div class="cl-arr">→</div></a>
+            <a href="https://linkedin.com/in/theo-korir" target="_blank" class="clink"><div class="cl-ico">🔗</div><div><div class="cl-lbl">LinkedIn</div><div class="cl-val">linkedin.com/in/theo-korir</div></div><div class="cl-arr">→</div></a>
+          </div>
+          <div class="cavail reveal reveal-delay-3">
+            <div class="av-dot"></div>
+            <div><div class="av-t">Available for Opportunities</div><div class="av-s">AI/ML · Full-Stack · Research · Remote-First</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cy-footer">
+    <div class="cy-flogo">T.KORIR · 2024</div>
+    <div class="cy-fcopy">THEOPHILUS KORIR · AI SYSTEMS ENGINEER · NAIROBI, KENYA</div>
+  </footer>
+</div><!-- end #u-cyber -->
+
+
+<!-- ════════════════════════════════════════════════
+     UNIVERSE 2 — RICK & MORTY
+════════════════════════════════════════════════ -->
+<div id="u-rick" class="universe">
+
+  <canvas id="rm-bg-cv" style="position:absolute;inset:0;z-index:1;pointer-events:none"></canvas>
+
+  <!-- R&M Nav -->
+  <nav class="rm-nav">
+    <div class="rm-logo">DIMENSION C-137-T</div>
+    <div>
+      <a href="#rm-lab">Lab</a>
+      <a href="#rm-gadgets">Gadgets</a>
+      <a href="#rm-garage">Garage</a>
+      <a href="#rm-profile">Profile</a>
+      <a href="#rm-contact">Portal</a>
+    </div>
+    <div class="rm-status"><span class="sw-dot"></span>PORTAL STATUS: OPEN</div>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────────────── -->
+  <section id="rm-hero">
+    <div class="rm-sky-bg"></div>
+
+    <!-- Alien landscape with harvest-planet plants & moons -->
+    <div class="rm-landscape">
+      <svg viewBox="0 0 1440 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%">
+        <!-- Moons & Planets -->
+        <circle cx="1150" cy="75" r="58" fill="#c8a060" stroke="#3a2810" stroke-width="3"/>
+        <circle cx="1128" cy="58" r="14" fill="#a08040" stroke="#3a2810" stroke-width="2"/>
+        <circle cx="1168" cy="88" r="8" fill="#a08040" stroke="#3a2810" stroke-width="1.5"/>
+        <ellipse cx="1172" cy="65" rx="20" ry="10" fill="none" stroke="#8a6830" stroke-width="1.5"/>
+        <circle cx="190" cy="52" r="27" fill="#6a4890" stroke="#3a2050" stroke-width="2.5"/>
+        <circle cx="180" cy="42" r="7" fill="#4a2870" stroke="#3a2050" stroke-width="1.5"/>
+        <ellipse cx="680" cy="35" rx="22" ry="18" fill="#906090" stroke="#3a2060" stroke-width="2"/>
+        <ellipse cx="680" cy="35" rx="42" ry="11" fill="none" stroke="#c080e0" stroke-width="2.5"/>
+        <ellipse cx="680" cy="35" rx="50" ry="13" fill="none" stroke="#9060c0" stroke-width="1"/>
+        <!-- Back mountains -->
+        <path d="M0,215 L75,148 L128,182 L205,125 L285,165 L368,112 L455,152 L538,98 L625,140 L708,90 L795,132 L878,82 L960,122 L1042,72 L1122,108 L1205,62 L1282,100 L1358,72 L1440,112 L1440,300 L0,300Z" fill="#1e0d28"/>
+        <!-- Mid terrain -->
+        <path d="M0,248 Q85,232 168,246 Q248,258 330,238 Q412,220 495,242 Q575,262 658,244 Q738,228 820,250 Q900,270 982,250 Q1062,230 1145,252 Q1225,268 1310,248 Q1378,232 1440,252 L1440,300 L0,300Z" fill="#170828"/>
+        <!-- Ground -->
+        <path d="M0,274 Q125,262 248,275 Q368,285 490,270 Q608,257 728,272 Q845,285 965,270 Q1082,257 1202,272 Q1322,285 1440,272 L1440,300 L0,300Z" fill="#100810"/>
+        <!-- Rock clusters -->
+        <polygon points="142,274 162,244 185,274" fill="#120810"/>
+        <polygon points="158,274 185,232 215,274" fill="#0f0810"/>
+        <polygon points="182,274 205,250 228,274" fill="#120810"/>
+        <polygon points="1058,274 1082,252 1108,274" fill="#120810"/>
+        <polygon points="1080,274 1102,258 1126,274" fill="#100810"/>
+        <!-- ALIEN TREE at x=80 -->
+        <line x1="80" y1="274" x2="80" y2="198" stroke="#100810" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="80" cy="182" r="32" fill="#150a1a"/><circle cx="58" cy="168" r="22" fill="#110814"/><circle cx="104" cy="166" r="26" fill="#130910"/>
+        <!-- HARVEST FRUIT PLANT at x=275 (the episode reference!) -->
+        <line x1="275" y1="274" x2="275" y2="226" stroke="#100810" stroke-width="9"/>
+        <line x1="275" y1="240" x2="242" y2="215" stroke="#100810" stroke-width="6"/>
+        <line x1="275" y1="235" x2="308" y2="210" stroke="#100810" stroke-width="6"/>
+        <line x1="242" y1="215" x2="224" y2="198" stroke="#100810" stroke-width="4"/>
+        <line x1="308" y1="210" x2="328" y2="194" stroke="#100810" stroke-width="4"/>
+        <circle cx="218" cy="190" r="20" fill="#ff8c42" stroke="#000" stroke-width="2.5"/>
+        <circle cx="209" cy="184" r="6" fill="rgba(255,255,255,.4)"/>
+        <circle cx="332" cy="186" r="22" fill="#ffe66d" stroke="#000" stroke-width="2.5"/>
+        <circle cx="322" cy="179" r="7" fill="rgba(255,255,255,.4)"/>
+        <circle cx="275" cy="223" r="14" fill="#c44dff" stroke="#000" stroke-width="2.5"/>
+        <circle cx="242" cy="215" r="9" fill="#39ff14" stroke="#000" stroke-width="2"/>
+        <circle cx="308" cy="210" r="10" fill="#ff4488" stroke="#000" stroke-width="2"/>
+        <!-- SPIRAL SPIRE at x=440 -->
+        <line x1="440" y1="274" x2="440" y2="168" stroke="#100810" stroke-width="7"/>
+        <path d="M440,208 Q468,192 460,170 Q454,152 440,168" fill="none" stroke="#150a18" stroke-width="6"/>
+        <path d="M440,194 Q412,178 418,158 Q424,140 440,158" fill="none" stroke="#150a18" stroke-width="6"/>
+        <!-- LARGE HARVEST TREE at x=640 (centrepiece) -->
+        <line x1="640" y1="274" x2="640" y2="208" stroke="#100810" stroke-width="12"/>
+        <line x1="640" y1="228" x2="598" y2="198" stroke="#100810" stroke-width="7"/>
+        <line x1="640" y1="222" x2="684" y2="196" stroke="#100810" stroke-width="7"/>
+        <line x1="598" y1="198" x2="574" y2="180" stroke="#100810" stroke-width="5"/>
+        <line x1="684" y1="196" x2="710" y2="178" stroke="#100810" stroke-width="5"/>
+        <line x1="640" y1="236" x2="614" y2="222" stroke="#100810" stroke-width="4"/>
+        <circle cx="568" cy="172" r="26" fill="#ff6b35" stroke="#000" stroke-width="3"/>
+        <circle cx="556" cy="164" r="8" fill="rgba(255,255,255,.45)"/>
+        <circle cx="716" cy="170" r="28" fill="#ffe66d" stroke="#000" stroke-width="3"/>
+        <circle cx="704" cy="162" r="9" fill="rgba(255,255,255,.45)"/>
+        <circle cx="614" cy="219" r="18" fill="#4ecdc4" stroke="#000" stroke-width="2.5"/>
+        <circle cx="640" cy="205" r="15" fill="#c44dff" stroke="#000" stroke-width="2.5"/>
+        <circle cx="598" cy="198" r="10" fill="#ff4488" stroke="#000" stroke-width="2"/>
+        <circle cx="684" cy="196" r="11" fill="#39ff14" stroke="#000" stroke-width="2"/>
+        <!-- ALIEN TREE at x=825 -->
+        <line x1="825" y1="274" x2="825" y2="196" stroke="#100810" stroke-width="14"/>
+        <circle cx="825" cy="182" r="30" fill="#150a1a"/><circle cx="793" cy="178" r="20" fill="#110814"/><circle cx="858" cy="180" r="22" fill="#130910"/>
+        <!-- PORTAL RING PLANT at x=985 -->
+        <line x1="985" y1="274" x2="985" y2="238" stroke="#100810" stroke-width="8"/>
+        <ellipse cx="985" cy="218" rx="30" ry="22" fill="none" stroke="#150a18" stroke-width="5"/>
+        <ellipse cx="985" cy="218" rx="18" ry="13" fill="#120910"/>
+        <circle cx="955" cy="218" r="9" fill="#ff4488" stroke="#000" stroke-width="2"/>
+        <circle cx="1015" cy="218" r="10" fill="#39ff14" stroke="#000" stroke-width="2"/>
+        <circle cx="985" cy="196" r="8" fill="#ffe66d" stroke="#000" stroke-width="2"/>
+        <!-- FRUIT PLANT at x=1185 -->
+        <line x1="1185" y1="274" x2="1185" y2="230" stroke="#100810" stroke-width="9"/>
+        <line x1="1185" y1="244" x2="1154" y2="222" stroke="#100810" stroke-width="5"/>
+        <line x1="1185" y1="238" x2="1216" y2="216" stroke="#100810" stroke-width="5"/>
+        <circle cx="1147" cy="214" r="17" fill="#c44dff" stroke="#000" stroke-width="2.5"/>
+        <circle cx="1222" cy="208" r="19" fill="#ff6b35" stroke="#000" stroke-width="2.5"/>
+        <circle cx="1185" cy="227" r="12" fill="#ffe66d" stroke="#000" stroke-width="2"/>
+        <!-- ALIEN TREE at x=1370 -->
+        <line x1="1370" y1="274" x2="1370" y2="200" stroke="#100810" stroke-width="12"/>
+        <circle cx="1370" cy="185" r="28" fill="#150a1a"/><circle cx="1348" cy="172" r="19" fill="#110814"/><circle cx="1392" cy="170" r="21" fill="#130910"/>
+        <!-- Ambient glow from the fruits -->
+        <ellipse cx="640" cy="274" rx="80" ry="8" fill="rgba(255,180,80,.08)"/>
+        <ellipse cx="275" cy="274" rx="50" ry="5" fill="rgba(200,100,255,.06)"/>
+      </svg>
+    </div>
+
+    <div class="rm-hero-content">
+      <div class="rm-dim-tag">// DIMENSION C-137-T · EARTH SECTOR · NAIROBI NODE</div>
+      <div class="rm-name">THEO<span>PHILUS</span><br>KORIR</div>
+      <div class="rm-role">INTERDIMENSIONAL AI ENGINEER &amp; MASTER TINKERER</div>
+      <div class="rm-desc">
+        Currently <strong>fine-tuning 300M-parameter speech models</strong>, curating the first
+        <strong>Kenya-specific audio corpus</strong> in the known multiverse, and shipping
+        production systems that actually <strong>work across dimensions</strong>.
+      </div>
+      <div class="rm-ctas">
+        <a href="#rm-contact" class="rm-btn-p">📡 OPEN A PORTAL</a>
+        <a href="#rm-gadgets" class="rm-btn-g">🔧 VIEW GADGETS</a>
+        <a href="https://github.com/spacey-cadet" class="rm-btn-g" target="_blank">⚡ GITHUB ↗</a>
+      </div>
+    </div>
+
+    <div class="rm-passport reveal">
+      <div class="rm-pass-title">🪪 DIMENSION PASSPORT</div>
+      <div class="rm-pass-row"><span class="rm-pass-lbl">Name</span><span class="rm-pass-val">T. KORIR</span></div>
+      <div class="rm-pass-row"><span class="rm-pass-lbl">Dimension</span><span class="rm-pass-val">C-137-T</span></div>
+      <div class="rm-pass-row"><span class="rm-pass-lbl">Origin</span><span class="rm-pass-val">NAIROBI, EARTH</span></div>
+      <div class="rm-pass-row"><span class="rm-pass-lbl">Class</span><span class="rm-pass-val">AI ENGINEER</span></div>
+      <div class="rm-pass-row"><span class="rm-pass-lbl">Trophy</span><span class="rm-pass-val">🏆 BUILDATHON 1ST</span></div>
+      <div class="rm-pass-row"><span class="rm-pass-lbl">Params</span><span class="rm-pass-val">300M WavLM</span></div>
+      <div class="rm-pass-row"><span class="rm-pass-lbl">Status</span><span class="rm-pass-val green">AVAILABLE</span></div>
+      <div class="rm-pass-stat">CLEARED FOR ALL DIMENSIONS</div>
+    </div>
+  </section>
+
+  <!-- ── LAB ───────────────────────────────────── -->
+  <section id="rm-lab" class="rm-section">
+    <div class="rm-si">
+      <div class="rm-slbl reveal">Rick's Garage · Nairobi Sector</div>
+      <h2 class="rm-sh reveal reveal-delay-1">Active <span>Experiments</span></h2>
+      <div class="rm-lab-grid">
+        <div class="rm-exp-card amber reveal reveal-delay-2">
+          <div class="rm-exp-num">EXPERIMENT #WM-300M</div>
+          <div class="rm-exp-status amber"><span class="dot"></span>IN PROGRESS · 2024–NOW</div>
+          <div class="rm-exp-title">THE EMOTION EXTRACTOR 9000<br>(WavLM Fine-Tuning)</div>
+          <div class="rm-exp-desc">Fine-tuning Microsoft's WavLM Base — 300M parameter self-supervised speech model — for emotion recognition. Full pipeline: data loading, augmentation, evaluation, checkpoint management. The machine literally reads feelings from audio waves.</div>
+          <div class="rm-exp-tags">
+            <span class="rm-exp-tag amber">PyTorch</span><span class="rm-exp-tag amber">HuggingFace</span>
+            <span class="rm-exp-tag amber">WavLM</span><span class="rm-exp-tag green">Transfer Learning</span>
+            <span class="rm-exp-tag teal">Speech AI</span>
+          </div>
+          <div class="rm-speech">Status: <strong>Results exceeding expectations.</strong> The model is detecting emotional frequencies at a level that would make any alien cry. And it can detect that too.</div>
+        </div>
+        <div class="rm-exp-card pink reveal reveal-delay-3">
+          <div class="rm-exp-num">EXPERIMENT #DAPT-01</div>
+          <div class="rm-exp-status pink"><span class="dot"></span>IN PROGRESS · 2024–NOW</div>
+          <div class="rm-exp-title">THE ALIEN TONGUE DECODER<br>(Kenya Audio Corpus for DAPT)</div>
+          <div class="rm-exp-desc">Curating the first-of-its-kind Kenya-specific audio corpus for domain-adaptive pre-training of speech models. Applying data quality filters, deduplication, and preprocessing pipelines. Filling a void global AI labs have ignored for decades.</div>
+          <div class="rm-exp-tags">
+            <span class="rm-exp-tag pink">DAPT</span><span class="rm-exp-tag pink">Corpus Curation</span>
+            <span class="rm-exp-tag green">Data Engineering</span>
+            <span class="rm-exp-tag teal">Africa AI</span><span class="rm-exp-tag teal">NLP</span>
+          </div>
+          <div class="rm-speech">Mission: <strong>Make AI actually understand Kenyan voices.</strong> Because apparently the rest of the multiverse forgot 54 African countries exist. Classic interdimensional oversight.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GADGETS ───────────────────────────────── -->
+  <section id="rm-gadgets" class="rm-section">
+    <div class="rm-si">
+      <div class="rm-slbl reveal">Shipped &amp; Deployed</div>
+      <h2 class="rm-sh reveal reveal-delay-1">Interdimensional <span>Gadgets</span></h2>
+      <div class="rm-gadgets-list">
+        <div class="rm-gadget feat reveal reveal-delay-1">
+          <div class="rm-gnum">01</div>
+          <div><div class="rm-gawd">🏆 KENYA BUILDATHON · 1ST PLACE</div><div class="rm-gtit">THE FINTECH TRANSMITTER MK-I (Pay Hero)</div><div class="rm-gdesc">Scalable B2B communication platform. Production-ready in a 2-being crew under 48 hours. Real users, real transactions, real trophy on the shelf.</div><div class="rm-gtags"><span class="rm-gtag">FinTech</span><span class="rm-gtag">React</span><span class="rm-gtag">FastAPI</span><span class="rm-gtag">System Design</span></div></div>
+          <div class="rm-garr">→</div>
+        </div>
+        <div class="rm-gadget reveal reveal-delay-2">
+          <div class="rm-gnum">02</div>
+          <div><div class="rm-gtit">THE AUTO-CAPTION-O-TRON 3000 (Scoopz Pipeline)</div><div class="rm-gdesc">End-to-end ML automation on Android/Termux. Hardware so underpowered it shouldn't work. But it does. Zero cloud. Maximum efficiency across all dimensions.</div><div class="rm-gtags"><span class="rm-gtag">Python</span><span class="rm-gtag">OpenAI Vision API</span><span class="rm-gtag">ffmpeg</span><span class="rm-gtag">Termux</span></div></div>
+          <div class="rm-garr">→</div>
+        </div>
+        <div class="rm-gadget reveal reveal-delay-3">
+          <div class="rm-gnum">03</div>
+          <div><div class="rm-gtit">THE POCKET SHARE-BLASTER (Scoopz Android App)</div><div class="rm-gdesc">Native Kotlin Activity injected into Android's share sheet. One tap queues TikTok links from any app in any dimension. Handles all permissions with grace.</div><div class="rm-gtags"><span class="rm-gtag">Kotlin</span><span class="rm-gtag">Android Native</span><span class="rm-gtag">System Integration</span></div></div>
+          <div class="rm-garr">→</div>
+        </div>
+        <div class="rm-gadget reveal reveal-delay-3">
+          <div class="rm-gnum">04</div>
+          <div><div class="rm-gtit">THE HARAMBE STATS ENGINE (HarambeeStats)</div><div class="rm-gdesc">Scalable React platform with real system architecture. Not spaghetti code. Clean, maintainable, designed with a collaborating artist for maximum friendliness.</div><div class="rm-gtags"><span class="rm-gtag">React</span><span class="rm-gtag">System Architecture</span><span class="rm-gtag">UI/UX Collab</span></div></div>
+          <div class="rm-garr">→</div>
+        </div>
+        <div class="rm-gadget reveal reveal-delay-4">
+          <div class="rm-gnum">05</div>
+          <div><div class="rm-gtit">JHUB EARTH EXPERIENCE MODULE (Frontend Internship)</div><div class="rm-gdesc">Deployed to JHUB Africa for a season. Built React interfaces, integrated FastAPI backends, presented to stakeholders. Left the codebase better than found.</div><div class="rm-gtags"><span class="rm-gtag">React</span><span class="rm-gtag">FastAPI</span><span class="rm-gtag">Figma</span><span class="rm-gtag">May–Aug 2024</span></div></div>
+          <div class="rm-garr">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GARAGE ────────────────────────────────── -->
+  <section id="rm-garage" class="rm-section">
+    <div class="rm-si">
+      <div class="rm-slbl reveal">Inventory Manifest</div>
+      <h2 class="rm-sh reveal reveal-delay-1">What's in <span>The Garage</span></h2>
+      <div class="rm-garage-layout">
+        <div class="rm-tool-cats">
+          <div class="rm-tcat open reveal reveal-delay-1"><div class="rm-tcat-h" onclick="rmToggleCat(this)"><div class="rm-tcat-n">🧠 AI / ML WEAPONS</div><div class="rm-tcat-c">7 items</div></div><div class="rm-tcat-b"><div class="rm-tools"><span class="rm-tool">HuggingFace</span><span class="rm-tool">PyTorch</span><span class="rm-tool">WavLM</span><span class="rm-tool">Whisper</span><span class="rm-tool">DAPT</span><span class="rm-tool">Transfer Learning</span><span class="rm-tool">Dataset Curation</span></div></div></div>
+          <div class="rm-tcat reveal reveal-delay-2"><div class="rm-tcat-h" onclick="rmToggleCat(this)"><div class="rm-tcat-n">💬 LANGUAGE MODULES</div><div class="rm-tcat-c">4 installed</div></div><div class="rm-tcat-b"><div class="rm-tools"><span class="rm-tool">Python</span><span class="rm-tool">JavaScript</span><span class="rm-tool">Kotlin / Java</span><span class="rm-tool">C++</span></div></div></div>
+          <div class="rm-tcat reveal reveal-delay-2"><div class="rm-tcat-h" onclick="rmToggleCat(this)"><div class="rm-tcat-n">🖥️ VISUAL TRANSMITTERS</div><div class="rm-tcat-c">5 tools</div></div><div class="rm-tcat-b"><div class="rm-tools"><span class="rm-tool">React</span><span class="rm-tool">Next.js</span><span class="rm-tool">HTML</span><span class="rm-tool">CSS</span><span class="rm-tool">Figma</span></div></div></div>
+          <div class="rm-tcat reveal reveal-delay-3"><div class="rm-tcat-h" onclick="rmToggleCat(this)"><div class="rm-tcat-n">⚙️ DIMENSION ENGINES</div><div class="rm-tcat-c">3 frameworks</div></div><div class="rm-tcat-b"><div class="rm-tools"><span class="rm-tool">FastAPI</span><span class="rm-tool">Node.js</span><span class="rm-tool">Django</span></div></div></div>
+          <div class="rm-tcat reveal reveal-delay-3"><div class="rm-tcat-h" onclick="rmToggleCat(this)"><div class="rm-tcat-n">📱 POCKET DIMENSIONS</div><div class="rm-tcat-c">3 platforms</div></div><div class="rm-tcat-b"><div class="rm-tools"><span class="rm-tool">Android / Kotlin</span><span class="rm-tool">Termux Pipelines</span><span class="rm-tool">Resource-constrained ML</span></div></div></div>
+          <div class="rm-tcat reveal reveal-delay-4"><div class="rm-tcat-h" onclick="rmToggleCat(this)"><div class="rm-tcat-n">🛠️ MISC CONTRAPTIONS</div><div class="rm-tcat-c">6 items</div></div><div class="rm-tcat-b"><div class="rm-tools"><span class="rm-tool">Git / GitHub</span><span class="rm-tool">AWS</span><span class="rm-tool">Docker</span><span class="rm-tool">VS Code</span><span class="rm-tool">ffmpeg</span><span class="rm-tool">lsof / netstat</span></div></div></div>
+        </div>
+        <div>
+          <div class="rm-slbl reveal" style="margin-bottom:20px">Power Levels</div>
+          <div class="rm-sbars reveal reveal-delay-1">
+            <div><div class="rm-sbar-h"><span class="rm-sbar-n">AI / ML</span><span class="rm-sbar-p">88%</span></div><div class="rm-sbar-t"><div class="rm-sbar-f" data-width="88"></div></div></div>
+            <div><div class="rm-sbar-h"><span class="rm-sbar-n">Frontend</span><span class="rm-sbar-p">82%</span></div><div class="rm-sbar-t"><div class="rm-sbar-f" data-width="82"></div></div></div>
+            <div><div class="rm-sbar-h"><span class="rm-sbar-n">Backend</span><span class="rm-sbar-p">76%</span></div><div class="rm-sbar-t"><div class="rm-sbar-f" data-width="76"></div></div></div>
+            <div><div class="rm-sbar-h"><span class="rm-sbar-n">Android</span><span class="rm-sbar-p">72%</span></div><div class="rm-sbar-t"><div class="rm-sbar-f" data-width="72"></div></div></div>
+            <div><div class="rm-sbar-h"><span class="rm-sbar-n">Architecture</span><span class="rm-sbar-p">78%</span></div><div class="rm-sbar-t"><div class="rm-sbar-f" data-width="78"></div></div></div>
+            <div><div class="rm-sbar-h"><span class="rm-sbar-n">Data Eng.</span><span class="rm-sbar-p">80%</span></div><div class="rm-sbar-t"><div class="rm-sbar-f" data-width="80"></div></div></div>
+          </div>
+          <div class="rm-edu-box reveal">
+            <div class="rm-slbl" style="margin-bottom:12px">Education Log</div>
+            <div class="rm-edu-title">BSc Computer Science</div>
+            <div class="rm-edu-sub">JKUAT · Nairobi, Earth · Expected 2026</div>
+            <div class="rm-edu-courses">Data Structures · Artificial Intelligence · Operating Systems · System Design · OOP · Probability & Statistics · Cryptography</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROFILE ───────────────────────────────── -->
+  <section id="rm-profile" class="rm-section">
+    <div class="rm-si">
+      <div class="rm-slbl reveal">Adventure Assessment</div>
+      <h2 class="rm-sh reveal reveal-delay-1">Traveler <span>Profile</span></h2>
+      <div class="rm-pgrid">
+        <div class="rm-trait reveal reveal-delay-1"><span class="rm-t-icon">🔭</span><div class="rm-t-name">CURIOUS EXPLORER</div><div class="rm-t-desc">Naturally curious, thinks outside the box, thrives on novelty. Explores wide alternatives when tackling problems. Excels where variety and unexplored territory are guaranteed.</div></div>
+        <div class="rm-trait reveal reveal-delay-2"><span class="rm-t-icon">⚡</span><div class="rm-t-name">PRECISION OPERATOR</div><div class="rm-t-desc">Pays close attention to details and delivers genuinely high-standard work. Non-negotiable commitment to quality — exactly what you want in training pipelines or production APIs.</div></div>
+        <div class="rm-trait reveal reveal-delay-3"><span class="rm-t-icon">🌍</span><div class="rm-t-name">CROSS-DIMENSIONAL</div><div class="rm-t-desc">Comfortable working across rapidly changing environments and different cultures. Thrives in globally distributed, remote-first teams. Exposure to new cultures is a feature, not a bug.</div></div>
+        <div class="rm-trait reveal reveal-delay-4"><span class="rm-t-icon">🛠️</span><div class="rm-t-name">SOLO DEEP-BUILDER</div><div class="rm-t-desc">Prefers deep-focus individual work. Owns projects end-to-end without hand-holding. Verified under pressure: Buildathon 1st place, built with a 2-person crew.</div></div>
+      </div>
+      <div class="rm-ofit reveal">
+        <div class="rm-ofi"><div class="rm-ofi-i">🚀</div><div class="rm-ofi-t"><strong>Best fit:</strong> Organisations promoting innovation and risk-taking. Values unconventional approaches over corporate playbooks.</div></div>
+        <div class="rm-ofi"><div class="rm-ofi-i">🌐</div><div class="rm-ofi-t"><strong>Best fit:</strong> Organisations offering growth across business units and geographies. Not looking for a static lane.</div></div>
+        <div class="rm-ofi"><div class="rm-ofi-i">🎯</div><div class="rm-ofi-t"><strong>Best fit:</strong> Organisations valuing high-quality, precise, detailed work. Quantity-over-quality operations need not apply.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ───────────────────────────────── -->
+  <section id="rm-contact" class="rm-section">
+    <div class="rm-si">
+      <div class="rm-slbl reveal">Interdimensional Communication</div>
+      <h2 class="rm-sh reveal reveal-delay-1">Open a <span>Portal</span></h2>
+      <div class="rm-cl2">
+        <div class="rm-portal-window reveal reveal-delay-1">
+          <div class="rm-pw-bar">
+            <div class="td g" style="width:12px;height:12px;background:#39ff14;border-radius:50%"></div>
+            <div class="td y"></div><div class="td r"></div>
+            <div class="rm-pw-title">PORTAL COMMUNICATOR v3.1</div>
+          </div>
+          <div class="rm-pw-body">
+            <div class="rm-pline">&gt;&gt;&gt; DIMENSIONAL UPLINK ESTABLISHED</div>
+            <div class="rm-pline dim">&gt;&gt;&gt; LOCATION: DIMENSION C-137-T</div>
+            <div class="rm-pline dim">&gt;&gt;&gt; SIGNAL STRENGTH: ████████ 100%</div>
+            <div class="rm-pline">&nbsp;</div>
+            <div class="rm-pline bright">WHO IS THIS BEING?</div>
+            <div class="rm-pline dim">&gt;&gt;&gt; THEOPHILUS KORIR</div>
+            <div class="rm-pline dim">&gt;&gt;&gt; AI SYSTEMS ENGINEER</div>
+            <div class="rm-pline dim">&gt;&gt;&gt; NAIROBI SECTOR, EARTH DIMENSION</div>
+            <div class="rm-pline">&nbsp;</div>
+            <div class="rm-pline bright">CURRENT AVAILABILITY?</div>
+            <div class="rm-pline" style="color:#39ff14;font-size:13px">&gt;&gt;&gt; STATUS: OPEN FOR MISSIONS</div>
+            <div class="rm-pline dim">&gt;&gt;&gt; ACCEPTS: Remote · Hybrid · On-site</div>
+            <div class="rm-pline">&nbsp;</div>
+            <div class="rm-pline bright">INITIATE CONTACT? <span class="tcur" style="background:#39ff14"></span></div>
+            <canvas class="rm-swirl" id="portal-mini"></canvas>
+          </div>
+        </div>
+        <div>
+          <div class="rm-clinks reveal reveal-delay-2">
+            <a href="mailto:theo.korirchbng@gmail.com" class="rm-clink"><div class="rm-cl-ico">📡</div><div><div class="rm-cl-lbl">Subspace Email</div><div class="rm-cl-val">theo.korirchbng@gmail.com</div></div><div class="rm-cl-arr">→</div></a>
+            <a href="tel:+254708092390" class="rm-clink"><div class="rm-cl-ico">📞</div><div><div class="rm-cl-lbl">Dimension Phone</div><div class="rm-cl-val">+254 708 092 390</div></div><div class="rm-cl-arr">→</div></a>
+            <a href="https://github.com/spacey-cadet" target="_blank" class="rm-clink"><div class="rm-cl-ico">⚡</div><div><div class="rm-cl-lbl">Galactic Code Archive</div><div class="rm-cl-val">github.com/spacey-cadet</div></div><div class="rm-cl-arr">→</div></a>
+            <a href="https://linkedin.com/in/theo-korir" target="_blank" class="rm-clink"><div class="rm-cl-ico">🔗</div><div><div class="rm-cl-lbl">Interdimensional Network</div><div class="rm-cl-val">linkedin.com/in/theo-korir</div></div><div class="rm-cl-arr">→</div></a>
+          </div>
+          <div class="rm-cavail reveal reveal-delay-3">
+            <div class="rm-av-dot"></div>
+            <div><div class="rm-av-t">PORTAL IS OPEN — HIRE ME</div><div class="rm-av-s">AI/ML · Full-Stack · Research · Remote-First</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rm-footer">
+    <div class="rm-flogo">T.KORIR · DIMENSION C-137-T</div>
+    <div class="rm-fcopy">THEOPHILUS KORIR · AI SYSTEMS ENGINEER · NAIROBI, EARTH</div>
+  </footer>
+
+</div><!-- end #u-rick -->
+
+<script src="script.js"></script>
+</body>
+</html>

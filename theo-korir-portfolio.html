@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theophilus Korir · AI Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cyan: #00fff7;
+  --cyan-dim: rgba(0,255,247,0.15);
+  --cyan-glow: rgba(0,255,247,0.4);
+  --amber: #ffaa00;
+  --amber-dim: rgba(255,170,0,0.15);
+  --magenta: #ff00aa;
+  --blue: #0080ff;
+  --bg: #030810;
+  --bg2: #050d1a;
+  --bg3: #071222;
+  --text: #c8e8ff;
+  --text-dim: #4a7a9b;
+  --border: rgba(0,255,247,0.12);
+  --border-bright: rgba(0,255,247,0.35);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+#cursor {
+  position: fixed; width: 12px; height: 12px;
+  border: 1px solid var(--cyan); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+}
+#cursor-trail {
+  position: fixed; width: 30px; height: 30px;
+  border: 1px solid rgba(0,255,247,0.25); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: left 0.12s ease, top 0.12s ease;
+}
+body:hover #cursor { background: var(--cyan-dim); }
+
+/* STAR CANVAS */
+#starfield {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+
+/* SCANLINES */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,247,0.015) 2px, rgba(0,255,247,0.015) 4px);
+  pointer-events: none; z-index: 1000;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 48px;
+  background: rgba(3,8,16,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Orbitron', monospace; font-weight: 900; font-size: 14px;
+  color: var(--cyan); letter-spacing: 4px;
+  text-shadow: 0 0 20px var(--cyan-glow);
+}
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  color: var(--text-dim); letter-spacing: 3px; text-decoration: none;
+  text-transform: uppercase; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--cyan); }
+.nav-status {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Share Tech Mono', monospace; font-size: 10px; color: #00ff88;
+  letter-spacing: 2px;
+}
+.pulse-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #00ff88;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.7)} }
+
+/* SECTIONS */
+section { position: relative; z-index: 2; }
+
+/* ═══════════════════════════════════════ HERO ═══ */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 48px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 420px;
+  gap: 60px; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%;
+}
+.hero-eyebrow {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  color: var(--cyan); letter-spacing: 6px; text-transform: uppercase;
+  margin-bottom: 20px; opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+.hero-name {
+  font-family: 'Orbitron', monospace; font-weight: 900;
+  font-size: clamp(42px, 6vw, 76px); line-height: 1;
+  color: #fff; margin-bottom: 8px; opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+  text-shadow: 0 0 40px rgba(0,255,247,0.3), 0 0 80px rgba(0,255,247,0.1);
+}
+.hero-name span { color: var(--cyan); }
+.hero-role {
+  font-family: 'Orbitron', monospace; font-size: 13px; font-weight: 400;
+  color: var(--cyan); letter-spacing: 4px; text-transform: uppercase;
+  margin-bottom: 28px; opacity: 0;
+  animation: fadeUp 0.8s ease 0.55s forwards;
+}
+.hero-desc {
+  font-size: 17px; color: var(--text-dim); line-height: 1.8;
+  max-width: 520px; margin-bottom: 36px; font-weight: 300; opacity: 0;
+  animation: fadeUp 0.8s ease 0.7s forwards;
+}
+.hero-desc strong { color: var(--text); font-weight: 600; }
+.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s ease 0.85s forwards; }
+.btn-primary {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+  padding: 14px 32px; border: 1px solid var(--cyan);
+  color: var(--bg); background: var(--cyan);
+  cursor: pointer; transition: all 0.2s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.btn-primary:hover { background: #fff; border-color: #fff; }
+.btn-ghost {
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+  padding: 14px 32px; border: 1px solid var(--border-bright);
+  color: var(--cyan); background: transparent;
+  cursor: pointer; transition: all 0.2s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.btn-ghost:hover { border-color: var(--cyan); background: var(--cyan-dim); }
+
+/* HERO STATS */
+.hero-stats {
+  display: flex; gap: 32px; margin-top: 48px; opacity: 0;
+  animation: fadeUp 0.8s ease 1s forwards;
+}
+.stat-item { text-align: left; }
+.stat-num {
+  font-family: 'Orbitron', monospace; font-size: 28px; font-weight: 900;
+  color: var(--cyan); display: block; line-height: 1;
+  text-shadow: 0 0 20px var(--cyan-glow);
+}
+.stat-label { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 3px; text-transform: uppercase; margin-top: 4px; }
+
+/* HERO 3D ORBS */
+.hero-visual { position: relative; height: 420px; opacity: 0; animation: fadeIn 1.2s ease 0.6s forwards; }
+#hero-canvas { width: 100%; height: 100%; }
+
+/* LOCATION STRIP */
+.hero-location {
+  position: absolute; bottom: 32px; left: 48px;
+  font-family: 'Share Tech Mono', monospace; font-size: 10px;
+  color: var(--text-dim); letter-spacing: 3px; display: flex; align-items: center; gap: 12px;
+}
+.hero-location::before { content: ''; display: block; width: 40px; height: 1px; background: var(--border-bright); }
+
+/* SCROLL INDICATOR */
+.scroll-hint {
+  position: absolute; bottom: 32px; right: 48px;
+  font-family: 'Share Tech Mono', monospace; font-size: 9px;
+  color: var(--text-dim); letter-spacing: 3px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: bounce 2s ease-in-out infinite;
+}
+.scroll-hint::after { content: '▼'; color: var(--cyan); }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+/* ═══════════════════════════════════════ SECTION SHARED ═══ */
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 100px 48px; }
+.section-label {
+  font-family: 'Share Tech Mono', monospace; font-size: 10px;
+  color: var(--cyan); letter-spacing: 6px; text-transform: uppercase;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 16px;
+}
+.section-label::before { content: ''; display: block; width: 32px; height: 1px; background: var(--cyan); }
+.section-heading {
+  font-family: 'Orbitron', monospace; font-size: clamp(24px, 3.5vw, 42px);
+  font-weight: 900; color: #fff; margin-bottom: 60px; line-height: 1.1;
+}
+.section-heading span { color: var(--cyan); }
+
+/* REVEAL ANIMATION */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ═══════════════════════════════════════ RESEARCH ═══ */
+#research { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.research-card {
+  border: 1px solid var(--border); background: var(--bg);
+  padding: 32px; position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.research-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px;
+}
+.research-card.amber::before { background: linear-gradient(180deg, var(--amber), #ff6600); }
+.research-card.magenta::before { background: linear-gradient(180deg, var(--magenta), #7700ff); }
+.research-card:hover { border-color: var(--border-bright); transform: translateY(-4px); }
+.research-card::after {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  opacity: 0.04;
+  transition: opacity 0.3s;
+}
+.research-card.amber::after { background: var(--amber); }
+.research-card.magenta::after { background: var(--magenta); }
+.research-card:hover::after { opacity: 0.08; }
+
+.rc-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Share Tech Mono', monospace; font-size: 9px;
+  letter-spacing: 3px; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 2px; margin-bottom: 20px;
+}
+.rc-status.amber { background: rgba(255,170,0,0.1); color: var(--amber); border: 1px solid rgba(255,170,0,0.3); }
+.rc-status.magenta { background: rgba(255,0,170,0.1); color: var(--magenta); border: 1px solid rgba(255,0,170,0.3); }
+.rc-status .dot { width: 5px; height: 5px; border-radius: 50%; animation: pulse 1.5s infinite; }
+.rc-status.amber .dot { background: var(--amber); }
+.rc-status.magenta .dot { background: var(--magenta); }
+
+.rc-title {
+  font-family: 'Orbitron', monospace; font-size: 16px; font-weight: 700;
+  color: #fff; margin-bottom: 12px; line-height: 1.3;
+}
+.rc-desc { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-bottom: 20px; font-weight: 300; }
+.rc-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.rc-tag {
+  font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 2px;
+  padding: 3px 10px; border-radius: 2px; text-transform: uppercase;
+}
+.rc-tag.amber { color: var(--amber); border: 1px solid rgba(255,170,0,0.3); background: rgba(255,170,0,0.06); }
+.rc-tag.magenta { color: var(--magenta); border: 1px solid rgba(255,0,170,0.3); background: rgba(255,0,170,0.06); }
+.rc-tag.cyan { color: var(--cyan); border: 1px solid var(--border-bright); background: var(--cyan-dim); }
+
+.research-impact {
+  margin-top: 24px; padding: 20px; border: 1px solid var(--border);
+  background: var(--bg3); display: flex; align-items: flex-start; gap: 16px;
+}
+.ri-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.ri-text { font-size: 13px; color: var(--text-dim); line-height: 1.7; font-weight: 300; }
+.ri-text strong { color: var(--cyan); font-weight: 600; }
+
+/* ═══════════════════════════════════════ PROJECTS ═══ */
+#projects { background: var(--bg); }
+.projects-list { display: flex; flex-direction: column; gap: 2px; }
+.project-row {
+  display: grid; grid-template-columns: 80px 1fr auto;
+  gap: 32px; align-items: center;
+  padding: 28px 32px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  transition: all 0.25s; position: relative; overflow: hidden;
+  cursor: pointer;
+}
+.project-row::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+  background: var(--cyan-dim); transition: width 0.25s ease;
+}
+.project-row:hover { border-color: var(--border-bright); }
+.project-row:hover::before { width: 4px; }
+.project-row.featured { border-color: rgba(255,170,0,0.3); }
+.project-row.featured::before { background: var(--amber-dim); }
+.project-row.featured:hover { border-color: rgba(255,170,0,0.6); }
+
+.proj-num {
+  font-family: 'Orbitron', monospace; font-size: 28px; font-weight: 900;
+  color: var(--border-bright); line-height: 1;
+}
+.project-row.featured .proj-num { color: rgba(255,170,0,0.4); }
+.proj-award {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Share Tech Mono', monospace; font-size: 9px;
+  color: var(--amber); border: 1px solid rgba(255,170,0,0.35);
+  background: rgba(255,170,0,0.08); padding: 2px 10px; border-radius: 2px;
+  letter-spacing: 2px; margin-bottom: 6px; text-transform: uppercase;
+}
+.proj-name {
+  font-family: 'Orbitron', monospace; font-size: 15px; font-weight: 700;
+  color: #fff; margin-bottom: 4px;
+}
+.proj-desc { font-size: 13px; color: var(--text-dim); font-weight: 300; }
+.proj-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.proj-tag {
+  font-family: 'Share Tech Mono', monospace; font-size: 9px;
+  color: var(--text-dim); border: 1px solid var(--border);
+  padding: 2px 8px; border-radius: 2px; letter-spacing: 1px;
+}
+.proj-arrow {
+  font-size: 20px; color: var(--border-bright);
+  transition: all 0.2s; flex-shrink: 0;
+}
+.project-row:hover .proj-arrow { color: var(--cyan); transform: translateX(4px); }
+
+/* ═══════════════════════════════════════ STACK ═══ */
+#stack { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.stack-layout { display: grid; grid-template-columns: 1fr 340px; gap: 60px; align-items: start; }
+.stack-categories { display: flex; flex-direction: column; gap: 2px; }
+
+.stack-cat {
+  border: 1px solid var(--border); background: var(--bg); overflow: hidden;
+}
+.stack-cat-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 24px; cursor: pointer; transition: background 0.2s;
+  border-bottom: 1px solid transparent;
+}
+.stack-cat-header:hover { background: var(--bg3); }
+.stack-cat.open .stack-cat-header { border-bottom-color: var(--border); background: var(--bg3); }
+.stack-cat-name {
+  font-family: 'Orbitron', monospace; font-size: 11px; font-weight: 700; color: #fff; letter-spacing: 2px;
+}
+.stack-cat-count {
+  font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--text-dim); letter-spacing: 2px;
+}
+.stack-cat-body { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+.stack-cat.open .stack-cat-body { max-height: 500px; padding: 20px 24px; }
+.stack-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.stack-item {
+  font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 2px;
+  color: var(--cyan); border: 1px solid var(--border-bright);
+  background: var(--cyan-dim); padding: 6px 14px; border-radius: 2px;
+  transition: all 0.2s;
+}
+.stack-item:hover { background: rgba(0,255,247,0.25); }
+
+/* SKILL BARS */
+.skill-bars { display: flex; flex-direction: column; gap: 20px; }
+.skill-bar-item {}
+.skill-bar-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.skill-bar-name { font-family: 'Orbitron', monospace; font-size: 10px; color: #fff; letter-spacing: 2px; }
+.skill-bar-pct { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--cyan); }
+.skill-bar-track { height: 2px; background: var(--border); position: relative; }
+.skill-bar-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 8px var(--cyan-glow);
+}
+.skill-bar-fill.animate { /* controlled by JS */ }
+
+/* ═══════════════════════════════════════ PROFILE ═══ */
+#profile { background: var(--bg); }
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+.trait-card {
+  border: 1px solid var(--border); background: var(--bg2);
+  padding: 28px; position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.trait-card:hover { border-color: var(--border-bright); transform: translateY(-3px); }
+.trait-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+.trait-name {
+  font-family: 'Orbitron', monospace; font-size: 13px; font-weight: 700;
+  color: var(--cyan); margin-bottom: 10px; letter-spacing: 2px;
+}
+.trait-desc { font-size: 13px; color: var(--text-dim); line-height: 1.7; font-weight: 300; }
+
+.org-fit {
+  border: 1px solid var(--border); background: var(--bg2);
+  padding: 32px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px;
+}
+.org-fit-item { display: flex; align-items: flex-start; gap: 12px; }
+.org-fit-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.org-fit-text { font-size: 13px; color: var(--text-dim); line-height: 1.6; font-weight: 300; }
+.org-fit-text strong { color: var(--text); }
+
+/* ═══════════════════════════════════════ TERMINAL CONTACT ═══ */
+#contact { background: var(--bg2); border-top: 1px solid var(--border); }
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.terminal-window {
+  border: 1px solid var(--border-bright); background: #020609;
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+}
+.terminal-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; background: var(--bg3); border-bottom: 1px solid var(--border);
+}
+.term-dot { width: 10px; height: 10px; border-radius: 50%; }
+.term-dot.red { background: #ff5f56; }
+.term-dot.yellow { background: #ffbd2e; }
+.term-dot.green { background: #27c93f; }
+.terminal-title { font-size: 10px; color: var(--text-dim); margin-left: 8px; letter-spacing: 2px; }
+.terminal-body { padding: 20px; min-height: 300px; }
+.term-line { font-size: 11px; color: #5a9; margin-bottom: 4px; }
+.term-line.prompt::before { content: '$ '; color: var(--cyan); }
+.term-line.output { color: var(--text-dim); padding-left: 12px; }
+.term-line.highlight { color: var(--cyan); }
+.term-line.amber { color: var(--amber); }
+.term-cursor {
+  display: inline-block; width: 8px; height: 13px;
+  background: var(--cyan); margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.contact-links { display: flex; flex-direction: column; gap: 16px; }
+.contact-link {
+  display: flex; align-items: center; gap: 20px;
+  padding: 20px 24px; border: 1px solid var(--border);
+  background: var(--bg); text-decoration: none;
+  transition: all 0.2s; position: relative; overflow: hidden;
+}
+.contact-link::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+  background: var(--cyan-dim); transition: width 0.25s;
+}
+.contact-link:hover { border-color: var(--border-bright); }
+.contact-link:hover::before { width: 3px; }
+.contact-link-icon { font-size: 20px; flex-shrink: 0; }
+.contact-link-label { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--text-dim); letter-spacing: 3px; text-transform: uppercase; }
+.contact-link-value { font-family: 'Rajdhani', sans-serif; font-size: 15px; color: #fff; font-weight: 600; }
+.contact-link-arrow { margin-left: auto; font-size: 18px; color: var(--text-dim); transition: all 0.2s; }
+.contact-link:hover .contact-link-arrow { color: var(--cyan); transform: translateX(4px); }
+
+.contact-availability {
+  margin-top: 32px; padding: 24px; border: 1px solid rgba(0,255,136,0.3);
+  background: rgba(0,255,136,0.05); display: flex; align-items: center; gap: 16px;
+}
+.availability-dot { width: 10px; height: 10px; border-radius: 50%; background: #00ff88; flex-shrink: 0; animation: pulse 1.5s infinite; }
+.availability-text { font-size: 14px; color: #00ff88; font-weight: 600; }
+.availability-sub { font-size: 12px; color: var(--text-dim); font-weight: 300; margin-top: 2px; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border); background: var(--bg);
+  padding: 24px 48px; z-index: 2; position: relative;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-logo { font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 900; color: var(--text-dim); letter-spacing: 4px; }
+.footer-copy { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 3px; }
+
+/* GLITCH */
+@keyframes glitch {
+  0%,90%,100% { text-shadow: 0 0 40px rgba(0,255,247,0.3); clip-path: none; }
+  92% { text-shadow: -2px 0 var(--magenta), 2px 0 var(--cyan); }
+  94% { text-shadow: 2px 0 var(--magenta), -2px 0 var(--cyan); clip-path: polygon(0 15%, 100% 15%, 100% 40%, 0 40%); }
+  96% { clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); }
+  98% { text-shadow: 0 0 40px rgba(0,255,247,0.3); clip-path: none; }
+}
+.hero-name { animation: fadeUp 0.8s ease 0.4s forwards, glitch 8s ease-in-out 3s infinite; }
+
+/* MATRIX SIDE STRIPS */
+.matrix-strip {
+  position: fixed; top: 0; right: 0; width: 40px; height: 100vh;
+  overflow: hidden; z-index: 1; opacity: 0.07; pointer-events: none;
+  font-family: 'Share Tech Mono', monospace; font-size: 10px; color: #0f0;
+  line-height: 14px;
+}
+
+/* HEX GRID BG */
+.hex-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='92'%3E%3Cpath d='M40 0 L80 23 L80 69 L40 92 L0 69 L0 23Z' fill='none' stroke='%2300fff7' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-size: 80px 92px;
+}
+
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  #hero { padding: 100px 20px 60px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .section-inner { padding: 60px 20px; }
+  .research-grid { grid-template-columns: 1fr; }
+  .stack-layout { grid-template-columns: 1fr; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .profile-grid { grid-template-columns: 1fr; }
+  .org-fit { grid-template-columns: 1fr; }
+  .project-row { grid-template-columns: 48px 1fr 24px; gap: 16px; padding: 20px; }
+  footer { flex-direction: column; gap: 8px; padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+<canvas id="starfield"></canvas>
+<div class="hex-bg"></div>
+<div class="matrix-strip" id="matrix-strip"></div>
+
+<nav>
+  <div class="nav-logo">T.KORIR</div>
+  <div class="nav-links">
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#stack">Stack</a>
+    <a href="#profile">Profile</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-status">
+    <span class="pulse-dot"></span>
+    AVAILABLE FOR HIRE
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">// AI Systems Engineer · Full-Stack Developer · ML Researcher</div>
+      <h1 class="hero-name">THEO<span>PHILUS</span><br>KORIR</h1>
+      <div class="hero-role">Building Intelligent Systems From Nairobi</div>
+      <p class="hero-desc">
+        Fine-tuning <strong>large speech models</strong>, shipping <strong>award-winning fintech</strong>, and curating the first <strong>Kenya-specific audio corpus</strong> for domain-adaptive pre-training. Full-stack from Kotlin frontends to PyTorch pipelines.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">→ Hire Me</a>
+        <a href="#projects" class="btn-ghost">View Work</a>
+        <a href="https://github.com/spacey-cadet" class="btn-ghost" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">1st</span>
+          <div class="stat-label">Buildathon Prize</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">300M</span>
+          <div class="stat-label">Params Fine-tuned</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">5+</span>
+          <div class="stat-label">Shipped Systems</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">2026</span>
+          <div class="stat-label">BSc CS · JKUAT</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <canvas id="hero-canvas"></canvas>
+    </div>
+  </div>
+  <div class="hero-location">NAIROBI, KENYA · OPEN TO REMOTE WORLDWIDE</div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ═══ RESEARCH ═══ -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-label reveal">Active Research</div>
+    <h2 class="section-heading reveal reveal-delay-1">Current <span>Investigations</span></h2>
+    <div class="research-grid">
+      <div class="research-card amber reveal reveal-delay-2">
+        <div class="rc-status amber"><span class="dot"></span> ACTIVE · 2024–PRESENT</div>
+        <div class="rc-title">WavLM Base Fine-Tuning for<br>Emotion Recognition</div>
+        <div class="rc-desc">
+          Fine-tuning Microsoft's WavLM Base — a 300M parameter self-supervised speech model — for downstream emotion recognition. Owns the complete training pipeline including data loading, augmentation strategies, metric design, and checkpoint management via HuggingFace Transformers and PyTorch.
+        </div>
+        <div class="rc-tags">
+          <span class="rc-tag amber">PyTorch</span>
+          <span class="rc-tag amber">HuggingFace</span>
+          <span class="rc-tag amber">WavLM</span>
+          <span class="rc-tag amber">Transfer Learning</span>
+          <span class="rc-tag amber">Speech AI</span>
+        </div>
+        <div class="research-impact">
+          <div class="ri-icon">⚡</div>
+          <div class="ri-text">Applying <strong>transfer learning best practices</strong> to adapt a large pre-trained model to domain-specific objectives — same methodology used by frontier AI labs at a fraction of the compute cost.</div>
+        </div>
+      </div>
+
+      <div class="research-card magenta reveal reveal-delay-3">
+        <div class="rc-status magenta"><span class="dot"></span> ACTIVE · 2024–PRESENT</div>
+        <div class="rc-title">Kenya Audio Corpus for<br>Domain-Adaptive Pre-Training</div>
+        <div class="rc-desc">
+          Curating and cleaning a first-of-its-kind Kenya-specific audio corpus to enable domain-adaptive pre-training (DAPT) of speech and language models. Applies data quality filters, deduplication pipelines, and preprocessing workflows informed by landmark DAPT literature.
+        </div>
+        <div class="rc-tags">
+          <span class="rc-tag magenta">DAPT</span>
+          <span class="rc-tag magenta">Corpus Curation</span>
+          <span class="rc-tag magenta">Data Engineering</span>
+          <span class="rc-tag cyan">Africa AI</span>
+          <span class="rc-tag cyan">NLP</span>
+        </div>
+        <div class="research-impact">
+          <div class="ri-icon">🌍</div>
+          <div class="ri-text">Directly addressing the <strong>lack of African language data</strong> in global AI systems — building infrastructure that could power Kenya-specific voice AI for millions of users.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label reveal">Shipped Work</div>
+    <h2 class="section-heading reveal reveal-delay-1">Production <span>Systems</span></h2>
+    <div class="projects-list">
+
+      <div class="project-row featured reveal reveal-delay-1">
+        <div class="proj-num">01</div>
+        <div>
+          <div class="proj-award">🏆 Kenya Buildathon · 1st Place</div>
+          <div class="proj-name">Pay Hero — Fintech B2B Communication Platform</div>
+          <div class="proj-desc">Co-developed a scalable B2B communication system enabling businesses to engage customers efficiently. Built a production-ready product in a 2-person team under competition pressure — real users, real transactions, shipped in under 48 hours.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">FinTech</span>
+            <span class="proj-tag">React</span>
+            <span class="proj-tag">FastAPI</span>
+            <span class="proj-tag">System Design</span>
+            <span class="proj-tag">2024</span>
+          </div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+
+      <div class="project-row reveal reveal-delay-2">
+        <div class="proj-num">02</div>
+        <div>
+          <div class="proj-name">Scoopz — TikTok Auto-Captioning Pipeline</div>
+          <div class="proj-desc">End-to-end ML automation pipeline running on Android via Termux on resource-constrained hardware. Pipeline: inbox monitoring → ffmpeg frame extraction → parallel OpenAI Vision caption generation → clipboard output. Companion Kotlin app with system share sheet integration. Zero cloud infrastructure.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">OpenAI Vision API</span>
+            <span class="proj-tag">Kotlin</span>
+            <span class="proj-tag">Android</span>
+            <span class="proj-tag">ffmpeg</span>
+            <span class="proj-tag">Termux</span>
+          </div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+
+      <div class="project-row reveal reveal-delay-3">
+        <div class="proj-num">03</div>
+        <div>
+          <div class="proj-name">Scoopz Share Extension — Native Android App</div>
+          <div class="proj-desc">Native Android Activity hooked into the system share sheet. One-tap TikTok link queuing from any app. Handles MANAGE_EXTERNAL_STORAGE permission flow gracefully, guides users through settings on first launch, writes URLs to a shared inbox consumed by the Termux pipeline.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">Kotlin</span>
+            <span class="proj-tag">Android Native</span>
+            <span class="proj-tag">System Integration</span>
+            <span class="proj-tag">2024</span>
+          </div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+
+      <div class="project-row reveal reveal-delay-4">
+        <div class="proj-num">04</div>
+        <div>
+          <div class="proj-name">HarambeeStats — Web Platform</div>
+          <div class="proj-desc">Scalable web application built in React with strong system architecture principles for long-term maintainability. Collaborated with a designer to deliver a consistent, user-friendly interface.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">React</span>
+            <span class="proj-tag">System Architecture</span>
+            <span class="proj-tag">UI/UX Collab</span>
+            <span class="proj-tag">2024</span>
+          </div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+
+      <div class="project-row reveal reveal-delay-4">
+        <div class="proj-num">05</div>
+        <div>
+          <div class="proj-name">JHUB Africa — Frontend Developer Intern</div>
+          <div class="proj-desc">Built responsive React interfaces improving usability and performance for end users. Integrated frontend with FastAPI backend services to deliver production-ready features. Collaborated with designers using Figma and presented solutions to stakeholders.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">React</span>
+            <span class="proj-tag">FastAPI</span>
+            <span class="proj-tag">Figma</span>
+            <span class="proj-tag">May–Aug 2024</span>
+          </div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STACK ═══ -->
+<section id="stack">
+  <div class="section-inner">
+    <div class="section-label reveal">Technical Capabilities</div>
+    <h2 class="section-heading reveal reveal-delay-1">The <span>Arsenal</span></h2>
+    <div class="stack-layout">
+      <div>
+        <div class="stack-categories">
+
+          <div class="stack-cat open reveal reveal-delay-1">
+            <div class="stack-cat-header" onclick="toggleCat(this)">
+              <div class="stack-cat-name">AI / ML</div>
+              <div class="stack-cat-count">7 tools</div>
+            </div>
+            <div class="stack-cat-body">
+              <div class="stack-items">
+                <span class="stack-item">HuggingFace Transformers</span>
+                <span class="stack-item">PyTorch</span>
+                <span class="stack-item">WavLM</span>
+                <span class="stack-item">Whisper</span>
+                <span class="stack-item">DAPT</span>
+                <span class="stack-item">Transfer Learning</span>
+                <span class="stack-item">Dataset Curation</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-cat reveal reveal-delay-2">
+            <div class="stack-cat-header" onclick="toggleCat(this)">
+              <div class="stack-cat-name">Languages</div>
+              <div class="stack-cat-count">4 languages</div>
+            </div>
+            <div class="stack-cat-body">
+              <div class="stack-items">
+                <span class="stack-item">Python</span>
+                <span class="stack-item">JavaScript</span>
+                <span class="stack-item">Kotlin / Java</span>
+                <span class="stack-item">C++</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-cat reveal reveal-delay-2">
+            <div class="stack-cat-header" onclick="toggleCat(this)">
+              <div class="stack-cat-name">Frontend</div>
+              <div class="stack-cat-count">5 tools</div>
+            </div>
+            <div class="stack-cat-body">
+              <div class="stack-items">
+                <span class="stack-item">React</span>
+                <span class="stack-item">Next.js</span>
+                <span class="stack-item">HTML</span>
+                <span class="stack-item">CSS</span>
+                <span class="stack-item">Figma</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-cat reveal reveal-delay-3">
+            <div class="stack-cat-header" onclick="toggleCat(this)">
+              <div class="stack-cat-name">Backend</div>
+              <div class="stack-cat-count">3 frameworks</div>
+            </div>
+            <div class="stack-cat-body">
+              <div class="stack-items">
+                <span class="stack-item">FastAPI</span>
+                <span class="stack-item">Node.js</span>
+                <span class="stack-item">Django</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-cat reveal reveal-delay-3">
+            <div class="stack-cat-header" onclick="toggleCat(this)">
+              <div class="stack-cat-name">Mobile & Embedded</div>
+              <div class="stack-cat-count">3 platforms</div>
+            </div>
+            <div class="stack-cat-body">
+              <div class="stack-items">
+                <span class="stack-item">Android (Kotlin)</span>
+                <span class="stack-item">Termux Pipelines</span>
+                <span class="stack-item">Resource-constrained ML</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-cat reveal reveal-delay-4">
+            <div class="stack-cat-header" onclick="toggleCat(this)">
+              <div class="stack-cat-name">DevOps & Tools</div>
+              <div class="stack-cat-count">6 tools</div>
+            </div>
+            <div class="stack-cat-body">
+              <div class="stack-items">
+                <span class="stack-item">Git / GitHub</span>
+                <span class="stack-item">AWS</span>
+                <span class="stack-item">Docker</span>
+                <span class="stack-item">VS Code</span>
+                <span class="stack-item">lsof / netstat</span>
+                <span class="stack-item">ffmpeg</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label reveal" style="margin-bottom: 24px;">Proficiency</div>
+        <div class="skill-bars reveal reveal-delay-1">
+          <div class="skill-bar-item">
+            <div class="skill-bar-header">
+              <span class="skill-bar-name">AI / ML Engineering</span>
+              <span class="skill-bar-pct">88%</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header">
+              <span class="skill-bar-name">Frontend Development</span>
+              <span class="skill-bar-pct">82%</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header">
+              <span class="skill-bar-name">Backend & APIs</span>
+              <span class="skill-bar-pct">76%</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="76"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header">
+              <span class="skill-bar-name">Android / Mobile</span>
+              <span class="skill-bar-pct">72%</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="72"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header">
+              <span class="skill-bar-name">System Architecture</span>
+              <span class="skill-bar-pct">78%</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header">
+              <span class="skill-bar-name">Data Engineering</span>
+              <span class="skill-bar-pct">80%</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 40px; border: 1px solid var(--border); padding: 24px; background: var(--bg); reveal">
+          <div class="section-label" style="margin-bottom: 16px;">Education</div>
+          <div style="font-family: 'Orbitron', monospace; font-size: 13px; color: #fff; margin-bottom: 6px;">BSc Computer Science</div>
+          <div style="font-size: 13px; color: var(--cyan); margin-bottom: 8px; font-family: 'Share Tech Mono', monospace; letter-spacing: 1px;">Jomo Kenyatta University · Expected 2026</div>
+          <div style="font-size: 12px; color: var(--text-dim); line-height: 1.7; font-weight: 300;">
+            Data Structures & Algorithms · Artificial Intelligence · Operating Systems · System Design · OOP · Internet Application Programming · Probability & Statistics · Cryptography
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OPERATOR PROFILE ═══ -->
+<section id="profile">
+  <div class="section-inner">
+    <div class="section-label reveal">Psychometric Profile</div>
+    <h2 class="section-heading reveal reveal-delay-1">Operator <span>Specs</span></h2>
+    <div class="profile-grid">
+      <div class="trait-card reveal reveal-delay-1">
+        <span class="trait-icon">🔭</span>
+        <div class="trait-name">Innovative Thinker</div>
+        <div class="trait-desc">Naturally curious, thinks outside the box, and thrives on novelty. Explores wide ranges of alternatives when tackling problems. Seeks learning opportunities and excels in roles offering variety and unexplored territory.</div>
+      </div>
+      <div class="trait-card reveal reveal-delay-2">
+        <span class="trait-icon">⚡</span>
+        <div class="trait-name">Detail-Oriented Executer</div>
+        <div class="trait-desc">Pays close attention to details and delivers work of genuinely high standard. Non-negotiable commitment to quality output — exactly what you want from someone writing training pipelines or designing production APIs.</div>
+      </div>
+      <div class="trait-card reveal reveal-delay-3">
+        <span class="trait-icon">🌍</span>
+        <div class="trait-name">Cross-Cultural Adaptability</div>
+        <div class="trait-desc">Comfortable working in rapidly changing environments and across different cultures and geographies. Thrives in globally distributed teams and remote-first environments. Learning opportunities from diverse contexts are a feature, not a bug.</div>
+      </div>
+      <div class="trait-card reveal reveal-delay-4">
+        <span class="trait-icon">🛠️</span>
+        <div class="trait-name">Independent Deep-Builder</div>
+        <div class="trait-desc">Prefers working in individual capacity with deep focus. Owns projects end-to-end without hand-holding. Best paired with clear objectives and full autonomy — delivers with precision under time pressure (see: Buildathon 1st place).</div>
+      </div>
+    </div>
+
+    <div class="org-fit reveal" style="margin-top: 24px;">
+      <div class="org-fit-item">
+        <div class="org-fit-icon">🚀</div>
+        <div class="org-fit-text"><strong>Best fit:</strong> Orgs promoting innovation and risk-taking. Values unconventional approaches over corporate playbooks.</div>
+      </div>
+      <div class="org-fit-item">
+        <div class="org-fit-icon">🌐</div>
+        <div class="org-fit-text"><strong>Best fit:</strong> Orgs offering growth across business units and geographies. Not looking for a static lane.</div>
+      </div>
+      <div class="org-fit-item">
+        <div class="org-fit-icon">🎯</div>
+        <div class="org-fit-text"><strong>Best fit:</strong> Orgs valuing high-quality, precise, detailed work. Quantity-over-quality shops need not apply.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="section-heading reveal reveal-delay-1">Let's Build <span>Something Real</span></h2>
+    <div class="contact-layout">
+
+      <div class="terminal-window reveal reveal-delay-1">
+        <div class="terminal-bar">
+          <div class="term-dot red"></div>
+          <div class="term-dot yellow"></div>
+          <div class="term-dot green"></div>
+          <div class="terminal-title">theo@nairobi:~$</div>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <div class="term-line prompt">whoami</div>
+          <div class="term-line output highlight">theophilus-korir</div>
+          <div class="term-line output">> AI Systems Engineer | Full-Stack Dev | ML Researcher</div>
+          <br>
+          <div class="term-line prompt">cat availability.txt</div>
+          <div class="term-line output amber">STATUS: OPEN TO OPPORTUNITIES</div>
+          <div class="term-line output">Roles: AI/ML Engineering, Full-Stack, Research</div>
+          <div class="term-line output">Location: Nairobi, Kenya (Open to Remote)</div>
+          <div class="term-line output">Timeline: Immediate</div>
+          <br>
+          <div class="term-line prompt">cat contact.json</div>
+          <div class="term-line output">{</div>
+          <div class="term-line output">&nbsp;&nbsp;"email": "theo.korirchbng@gmail.com",</div>
+          <div class="term-line output">&nbsp;&nbsp;"phone": "+254 708 092 390",</div>
+          <div class="term-line output">&nbsp;&nbsp;"github": "github.com/spacey-cadet",</div>
+          <div class="term-line output">&nbsp;&nbsp;"linkedin": "linkedin.com/in/theo-korir"</div>
+          <div class="term-line output">}</div>
+          <br>
+          <div class="term-line prompt">echo "Ready to build?" <span class="term-cursor"></span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="contact-links reveal reveal-delay-2">
+          <a href="mailto:theo.korirchbng@gmail.com" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            <div>
+              <div class="contact-link-label">Email</div>
+              <div class="contact-link-value">theo.korirchbng@gmail.com</div>
+            </div>
+            <div class="contact-link-arrow">→</div>
+          </a>
+          <a href="tel:+254708092390" class="contact-link">
+            <div class="contact-link-icon">📞</div>
+            <div>
+              <div class="contact-link-label">Phone</div>
+              <div class="contact-link-value">+254 708 092 390</div>
+            </div>
+            <div class="contact-link-arrow">→</div>
+          </a>
+          <a href="https://github.com/spacey-cadet" target="_blank" class="contact-link">
+            <div class="contact-link-icon">⚡</div>
+            <div>
+              <div class="contact-link-label">GitHub</div>
+              <div class="contact-link-value">github.com/spacey-cadet</div>
+            </div>
+            <div class="contact-link-arrow">→</div>
+          </a>
+          <a href="https://linkedin.com/in/theo-korir" target="_blank" class="contact-link">
+            <div class="contact-link-icon">🔗</div>
+            <div>
+              <div class="contact-link-label">LinkedIn</div>
+              <div class="contact-link-value">linkedin.com/in/theo-korir</div>
+            </div>
+            <div class="contact-link-arrow">→</div>
+          </a>
+        </div>
+
+        <div class="contact-availability reveal reveal-delay-3">
+          <div class="availability-dot"></div>
+          <div>
+            <div class="availability-text">Available for Opportunities</div>
+            <div class="availability-sub">AI/ML Engineering · Full-Stack Dev · Research Roles · Remote-First</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">T.KORIR · 2024</div>
+  <div class="footer-copy">THEOPHILUS KORIR · AI SYSTEMS ENGINEER · NAIROBI, KENYA</div>
+</footer>
+
+<script>
+// ═══════════════════════ CURSOR ═══════════════════════
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+  setTimeout(() => {
+    trail.style.left = mx + 'px';
+    trail.style.top = my + 'px';
+  }, 80);
+});
+document.querySelectorAll('a, button, .project-row, .stack-cat-header, .contact-link').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    cursor.style.background = 'rgba(0,255,247,0.3)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px'; cursor.style.height = '12px';
+    cursor.style.background = 'transparent';
+  });
+});
+
+// ═══════════════════════ STARFIELD ═══════════════════════
+const starCanvas = document.getElementById('starfield');
+const sctx = starCanvas.getContext('2d');
+let stars = [];
+function resizeStars() {
+  starCanvas.width = window.innerWidth;
+  starCanvas.height = window.innerHeight;
+  stars = Array.from({length: 200}, () => ({
+    x: Math.random() * starCanvas.width,
+    y: Math.random() * starCanvas.height,
+    r: Math.random() * 1.5,
+    a: Math.random(),
+    speed: 0.002 + Math.random() * 0.006,
+    drift: (Math.random() - 0.5) * 0.15
+  }));
+}
+resizeStars();
+window.addEventListener('resize', resizeStars);
+
+function animateStars() {
+  sctx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+  stars.forEach(s => {
+    s.a += s.speed;
+    const alpha = 0.3 + 0.7 * Math.abs(Math.sin(s.a));
+    sctx.beginPath();
+    sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    sctx.fillStyle = `rgba(200,232,255,${alpha})`;
+    sctx.fill();
+    s.x += s.drift;
+    if (s.x < 0) s.x = starCanvas.width;
+    if (s.x > starCanvas.width) s.x = 0;
+  });
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+
+// ═══════════════════════ HERO 3D CANVAS ═══════════════════════
+const hc = document.getElementById('hero-canvas');
+const hctx = hc.getContext('2d');
+let hW, hH, particles = [], orbitRings = [], t = 0;
+
+function resizeHero() {
+  const container = hc.parentElement;
+  hW = hc.width = container.offsetWidth;
+  hH = hc.height = container.offsetHeight;
+}
+resizeHero();
+window.addEventListener('resize', resizeHero);
+
+// Create particles
+particles = Array.from({length: 80}, () => ({
+  theta: Math.random() * Math.PI * 2,
+  phi: Math.random() * Math.PI,
+  r: 80 + Math.random() * 60,
+  speed: (Math.random() - 0.5) * 0.008,
+  size: 0.5 + Math.random() * 1.5,
+  brightness: 0.4 + Math.random() * 0.6,
+  orbitTilt: Math.random() * Math.PI
+}));
+
+// Orbit rings
+orbitRings = [
+  { a: 0, b: 0.3, r: 110, speed: 0.006, color: [0,255,247], width: 0.7 },
+  { a: Math.PI/3, b: 0.6, r: 145, speed: -0.004, color: [0,128,255], width: 0.5 },
+  { a: Math.PI*0.7, b: 0.2, r: 170, speed: 0.003, color: [255,0,170], width: 0.4 },
+  { a: -Math.PI/4, b: 0.8, r: 90, speed: -0.009, color: [255,170,0], width: 0.5 },
+];
+
+// Data nodes on orbits
+let orbitNodes = orbitRings.map((ring, i) => ({
+  ring: i,
+  angle: Math.random() * Math.PI * 2,
+  label: ['WavLM', 'React', 'PyTorch', 'FastAPI', 'Kotlin', 'DAPT'][i % 6],
+  pulse: Math.random() * Math.PI * 2
+}));
+
+function drawHero() {
+  hctx.clearRect(0, 0, hW, hH);
+  const cx = hW / 2, cy = hH / 2;
+  t += 0.012;
+
+  // Core glow
+  const coreGrad = hctx.createRadialGradient(cx, cy, 0, cx, cy, 55);
+  coreGrad.addColorStop(0, 'rgba(0,255,247,0.18)');
+  coreGrad.addColorStop(0.5, 'rgba(0,128,255,0.08)');
+  coreGrad.addColorStop(1, 'rgba(0,0,0,0)');
+  hctx.beginPath(); hctx.arc(cx, cy, 55, 0, Math.PI * 2);
+  hctx.fillStyle = coreGrad; hctx.fill();
+
+  // Outer glow ring
+  hctx.beginPath(); hctx.arc(cx, cy, 52, 0, Math.PI * 2);
+  hctx.strokeStyle = 'rgba(0,255,247,0.25)'; hctx.lineWidth = 1; hctx.stroke();
+  hctx.beginPath(); hctx.arc(cx, cy, 40, 0, Math.PI * 2);
+  hctx.strokeStyle = 'rgba(0,255,247,0.12)'; hctx.lineWidth = 0.5; hctx.stroke();
+
+  // Draw orbit rings (elliptical projection)
+  orbitRings.forEach((ring, i) => {
+    ring.a += ring.speed;
+    const cosA = Math.cos(ring.a), sinA = Math.sin(ring.a);
+    const tiltFactor = 0.25 + ring.b * 0.4;
+    hctx.beginPath();
+    for (let angle = 0; angle <= Math.PI * 2; angle += 0.05) {
+      const ex = cx + ring.r * Math.cos(angle) * cosA - ring.r * Math.sin(angle) * sinA * tiltFactor;
+      const ey = cy + ring.r * Math.cos(angle) * sinA * 0.5 + ring.r * Math.sin(angle) * cosA * tiltFactor * 0.4;
+      if (angle === 0) hctx.moveTo(ex, ey); else hctx.lineTo(ex, ey);
+    }
+    hctx.closePath();
+    hctx.strokeStyle = `rgba(${ring.color[0]},${ring.color[1]},${ring.color[2]},0.3)`;
+    hctx.lineWidth = ring.width; hctx.stroke();
+
+    // Orbit node
+    const node = orbitNodes[i];
+    node.angle += ring.speed;
+    node.pulse += 0.05;
+    const nx = cx + ring.r * Math.cos(node.angle) * cosA - ring.r * Math.sin(node.angle) * sinA * tiltFactor;
+    const ny = cy + ring.r * Math.cos(node.angle) * sinA * 0.5 + ring.r * Math.sin(node.angle) * cosA * tiltFactor * 0.4;
+    const nodePulse = 0.6 + 0.4 * Math.sin(node.pulse);
+    hctx.beginPath(); hctx.arc(nx, ny, 4 * nodePulse, 0, Math.PI * 2);
+    hctx.fillStyle = `rgba(${ring.color[0]},${ring.color[1]},${ring.color[2]},${nodePulse})`;
+    hctx.fill();
+    hctx.font = '9px Share Tech Mono, monospace';
+    hctx.fillStyle = `rgba(${ring.color[0]},${ring.color[1]},${ring.color[2]},${0.7 * nodePulse})`;
+    hctx.fillText(node.label, nx + 8, ny + 3);
+  });
+
+  // Particles
+  particles.forEach(p => {
+    p.theta += p.speed;
+    const px = cx + p.r * Math.sin(p.phi) * Math.cos(p.theta);
+    const py = cy + p.r * Math.sin(p.phi) * Math.sin(p.theta) * 0.4;
+    const depthFactor = 0.4 + 0.6 * (Math.sin(p.phi) * 0.5 + 0.5);
+    hctx.beginPath(); hctx.arc(px, py, p.size * depthFactor, 0, Math.PI * 2);
+    hctx.fillStyle = `rgba(200,232,255,${p.brightness * depthFactor * 0.7})`;
+    hctx.fill();
+  });
+
+  // Grid lines emanating from core
+  for (let g = 0; g < 8; g++) {
+    const angle = (g / 8) * Math.PI * 2 + t * 0.1;
+    const len = 55 + 15 * Math.sin(t * 2 + g);
+    hctx.beginPath();
+    hctx.moveTo(cx + 35 * Math.cos(angle), cy + 35 * Math.sin(angle));
+    hctx.lineTo(cx + len * Math.cos(angle), cy + len * Math.sin(angle));
+    hctx.strokeStyle = `rgba(0,255,247,${0.08 + 0.06 * Math.sin(t + g)})`;
+    hctx.lineWidth = 0.5; hctx.stroke();
+  }
+
+  // Core sphere
+  const sphereGrad = hctx.createRadialGradient(cx - 8, cy - 8, 2, cx, cy, 32);
+  sphereGrad.addColorStop(0, 'rgba(200,240,255,0.9)');
+  sphereGrad.addColorStop(0.4, 'rgba(0,200,220,0.7)');
+  sphereGrad.addColorStop(1, 'rgba(0,80,120,0.3)');
+  hctx.beginPath(); hctx.arc(cx, cy, 30, 0, Math.PI * 2);
+  hctx.fillStyle = sphereGrad; hctx.fill();
+
+  // Lat/lon lines on sphere
+  for (let line = 0; line < 4; line++) {
+    const ly = cy + (line - 1.5) * 14;
+    if (Math.abs(ly - cy) < 30) {
+      const hw = Math.sqrt(30 * 30 - (ly - cy) * (ly - cy));
+      hctx.beginPath(); hctx.moveTo(cx - hw, ly); hctx.lineTo(cx + hw, ly);
+      hctx.strokeStyle = 'rgba(0,255,247,0.2)'; hctx.lineWidth = 0.5; hctx.stroke();
+    }
+  }
+  for (let lon = 0; lon < 4; lon++) {
+    hctx.beginPath();
+    hctx.ellipse(cx, cy, (lon * 8) + 5, 30, t * 0.2 + lon * 0.4, 0, Math.PI * 2);
+    hctx.strokeStyle = 'rgba(0,255,247,0.15)'; hctx.lineWidth = 0.5; hctx.stroke();
+  }
+
+  requestAnimationFrame(drawHero);
+}
+drawHero();
+
+// ═══════════════════════ MATRIX STRIP ═══════════════════════
+const matrixEl = document.getElementById('matrix-strip');
+const matChars = '01アイウエオカキクケコサシスセソタチツテト';
+let matrixCols = [];
+function buildMatrix() {
+  const cols = Math.floor(40 / 10);
+  matrixCols = Array.from({length: cols}, () => ({ y: Math.random() * -50, speed: 1 + Math.random() * 2 }));
+  matrixEl.innerHTML = '';
+}
+buildMatrix();
+setInterval(() => {
+  let html = '';
+  matrixCols.forEach(col => {
+    col.y += col.speed;
+    if (col.y > 100) { col.y = -20; col.speed = 1 + Math.random() * 2; }
+    html += `<div style="position:absolute;top:${col.y}%;opacity:${Math.random()}">${matChars[Math.floor(Math.random()*matChars.length)]}</div>`;
+  });
+  matrixEl.innerHTML = html;
+}, 120);
+
+// ═══════════════════════ SCROLL REVEAL ═══════════════════════
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => obs.observe(el));
+
+// ═══════════════════════ SKILL BARS ═══════════════════════
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        const w = bar.getAttribute('data-width');
+        setTimeout(() => bar.style.width = w + '%', 200);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skill-bars').forEach(el => barObs.observe(el));
+
+// ═══════════════════════ STACK ACCORDION ═══════════════════════
+function toggleCat(header) {
+  const cat = header.parentElement;
+  cat.classList.toggle('open');
+}
+
+// ═══════════════════════ NAV ACTIVE STATE ═══════════════════════
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--cyan)' : '';
+  });
+});
+</script>
+</body>
+</html>
